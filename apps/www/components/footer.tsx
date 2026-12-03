@@ -55,16 +55,25 @@ function FooterAnchor({ link }: { link: FooterLink }) {
 }
 
 /**
- * The studio's wordmark, drawn through a mask so it takes the text color:
- * dark on the light theme, light on the dark one, from a single SVG.
+ * The studio's wordmark: the mark, drawn through a mask so it takes the text
+ * color (dark on the light theme, light on the dark one, from a single SVG),
+ * and the name set in Geist, in the proportions of the 2026 wordmark.
  */
 function UniformInterface({ className }: { className?: string }) {
   return (
     <span
       role="img"
       aria-label="Uniform Interface"
-      className={`block aspect-[3530/1917] bg-foreground [mask:url(/uniform-interface.svg)_center/contain_no-repeat] ${className ?? ""}`}
-    />
+      className={`flex items-center gap-[0.27em] font-sans font-semibold text-foreground tracking-[-0.04em] ${className ?? ""}`}
+    >
+      <span
+        aria-hidden
+        className="block h-[1.15em] aspect-[962/860] bg-current [mask:url(/uniform-interface.svg)_center/contain_no-repeat]"
+      />
+      <span aria-hidden className="leading-none">
+        Uniform Interface
+      </span>
+    </span>
   );
 }
 
@@ -109,7 +118,7 @@ export function Footer() {
           className="flex items-center gap-2.5 transition-colors hover:text-foreground"
         >
           A project by
-          <UniformInterface className="h-6" />
+          <UniformInterface className="text-[15px]" />
         </a>
       </div>
     </footer>
