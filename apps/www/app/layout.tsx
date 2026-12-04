@@ -1,4 +1,3 @@
-import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
@@ -97,7 +96,6 @@ export default function RootLayout({
           {/* below the sticky header, which is 72px tall */}
           <Toaster offset={{ top: 84 }} mobileOffset={{ top: 84 }} />
         </ThemeProvider>
-        <Analytics />
         <SpeedInsights />
       </body>
     </html>
